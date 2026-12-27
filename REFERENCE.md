@@ -26,11 +26,14 @@ source install/setup.bash
 
 Run `source ~/ros2_ws/install/setup.bash` in every new terminal, and again after every build.
 
-On WSL, run this before launching Gazebo (fixes the "Ogre Framebuffer incomplete" error):
+On WSL, run these before launching Gazebo. The first fixes the "Ogre Framebuffer incomplete" error. The second stops Gazebo from stalling about 30 seconds at startup while it looks for a sound card, which makes the arm fail to spawn:
 
 ```bash
 export LIBGL_ALWAYS_SOFTWARE=1
+export ALSOFT_DRIVERS=null
 ```
+
+Put both lines in `~/.bashrc` if you don't want to retype them.
 
 ---
 
@@ -168,6 +171,9 @@ Then open a pull request on GitHub.
 | Problem | Try |
 |---|---|
 | Gazebo shows "Ogre Framebuffer incomplete" | `export LIBGL_ALWAYS_SOFTWARE=1` |
+| Gazebo opens but the arm never appears, and the log says `Service /spawn_entity unavailable` | Gazebo started too slowly (often the sound-card probe on WSL). Close everything, run `export ALSOFT_DRIVERS=null`, and relaunch |
+| Gazebo seems stuck from an earlier run | `pkill -f gzserver; pkill -f gzclient`, then relaunch. Don't use `pkill -f gazebo`, it also kills your launch command |
+| `ros2 control list_controllers` says "waiting for service" | The sim isn't running. Start the launch in another terminal first and wait for the arm to appear |
 | `Package 'rrr_arm' not found` | `source ~/ros2_ws/install/setup.bash` |
 | A controller isn't `active` | Wait about 10 seconds after launch, then run `ros2 control list_controllers` again |
 | Arm doesn't move | `ros2 control list_controllers`, then `ros2 topic echo /arm_controller/joint_trajectory` in another terminal while publishing |
