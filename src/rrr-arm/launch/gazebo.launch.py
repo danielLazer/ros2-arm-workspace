@@ -9,10 +9,11 @@ def generate_launch_description():
     pkg_path = get_package_share_directory('rrr_arm')
     xacro_file = os.path.join(pkg_path, 'urdf', 'rrr_arm.xacro')
     robot_desc = xacro.process_file(xacro_file).toxml()
+    world_file = os.path.join(pkg_path, 'worlds', 'pick_place.world')
 
     return LaunchDescription([
         ExecuteProcess(
-            cmd=['gazebo', '--verbose', '-s', 'libgazebo_ros_factory.so', '/home/rolan/ros2_ws/src/rrr-arm/worlds/pick_place.world'],
+            cmd=['gazebo', '--verbose', '-s', 'libgazebo_ros_factory.so', world_file],
             output='screen'
         ),
         Node(
@@ -44,4 +45,3 @@ def generate_launch_description():
             ]
         ),
     ])
-    

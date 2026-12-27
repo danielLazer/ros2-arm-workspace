@@ -447,7 +447,7 @@
    <!-- Gazebo ros2_control plugin -->
   <gazebo>
     <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
-      <parameters>/home/rolan/ros2_ws/src/rrr-arm/config/controllers.yaml</parameters>
+      <parameters>$(find rrr_arm)/config/controllers.yaml</parameters>
     </plugin>
   </gazebo>
 
